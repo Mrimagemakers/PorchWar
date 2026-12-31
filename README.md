@@ -60,3 +60,10 @@ Local environment reference copies were deduplicated because C: filled completel
 - **Pause menu.** Sound and graphics settings moved into the pause screen; M toggles sound at any time.
 - **Hosted arenas look finished.** When the environment reference photos aren't present (as on GitHub Pages), those surfaces now get generated textures instead of flat colour.
 - Phone layout fixes for the field guide button and minimap. 21 automated checks, including new round-scoring tests.
+
+## v0.5 Poly Haven update
+- **Photo-scanned surfaces.** Asphalt, gravel, concrete, wood, tile, brick and grass now use Poly Haven CC0 PBR textures (colour, normal and roughness/AO), tiled to real-world scale on every slab and wall. The generated textures still show for the first moment and stay as the fallback if a download fails.
+- **Real skies.** Outdoor arenas use Poly Haven HDRI skies: partly cloudy daytime, a sunset over the Motel Pool, and a starry night over the Gas Station. Indoor arenas keep their ceilings.
+- **Image-based lighting.** Each arena's HDRI lights the fighters and props, so reflections and shading match the sky. The Motel Pool now plays at golden hour with long, warm shadows.
+- **Light on TVs.** Smart TVs and the Performance graphics setting skip the HDRI skies and lighting and keep the lighter gradient sky; textures still load.
+- About 5.6 MB of new assets, all credited in ASSETS.md. 23 automated checks.

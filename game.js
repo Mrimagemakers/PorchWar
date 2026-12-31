@@ -1,3 +1,4 @@
+import {applyArenaSky} from './polyhaven.js';
 import {moves,isKick,weaponStats,combatOutcome} from './combat-moves.js';
 import * as T from 'three';
 import {VRButton} from 'three/addons/webxr/VRButton.js';
@@ -40,7 +41,7 @@ function car(x,z,c){const g=new T.Group();stage.add(g);g.position.set(x,0,z);box
 function tree(x,z){cyl(.2,3,0x665a3d,x,1.5,z);const crown=new T.Mesh(new T.IcosahedronGeometry(1.8,0),mat(0x596c42));crown.position.set(x,3.7,z);stage.add(crown);}
 function table(x,z,c=0xa59468){box(2,.16,1.2,c,x,1.1,z);for(const dx of [-.8,.8])for(const dz of [-.4,.4])box(.12,1,.12,0x534f3a,x+dx,.55,z+dz);}
 function buildArena(index){layout=townLayout(index);while(stage.children.length){const node=stage.children[stage.children.length-1];stage.remove(node);node.traverse(o=>{o.geometry?.dispose();for(const m of o.material?(Array.isArray(o.material)?o.material:[o.material]):[]){if(!m.userData.persistent){for(const texture of new Set(Object.values(m).filter(v=>v?.isTexture)))texture.dispose();m.dispose();}}});}items=[];obstacles=[];snacks=[];const indoor=index>=5&&index<=8;
-buildTown({stage,scene,sun,index});updateSky(index);ferris=null;const token=++arenaToken;if(index===4)addFerrisWheel(token);
+buildTown({stage,scene,sun,index});updateSky(index);applyArenaSky({renderer,scene,index,dome:sky,sun,enabled:!window.PENGAME_TV&&graphics.preset!=='performance'});ferris=null;const token=++arenaToken;if(index===4)addFerrisWheel(token);
 for(const [x,z] of [[-4,-1],[0,2.8],[4,-2]]){const patch=new T.Mesh(new T.CircleGeometry(.9,18),new T.MeshBasicMaterial({color:index===1?0x529ca0:index===8?0x8c7047:0x443e2a,transparent:true,opacity:.75}));patch.rotation.x=-Math.PI/2;patch.position.set(x,.025,z);stage.add(patch);obstacles.push({x,z,r:.9});if(index%2===0){const tire=cyl(.38,.22,0x333d32,x,.14,z);tire.rotation.z=.2;}}
 for(const x of [-6,6]){const snack=new T.Group();stage.add(snack);snack.position.set(x,0,1);box(.45,.5,.45,0xe1d3ad,0,.3,0,snack);box(.32,.09,.02,0xcb6346,0,.3,.24,snack);box(.09,.3,.02,0xcb6346,0,.3,.25,snack);snacks.push(snack);}
 if(index===9){const award=new T.Group();stage.add(award);award.position.set(0,0,-4);cyl(.65,.2,0x3d5145,0,.1,0,award);cyl(.12,.9,0xd6b050,0,.6,0,award);const cup=new T.Mesh(new T.ConeGeometry(.6,.7,12,1,true),mat(0xf5c762));cup.rotation.z=Math.PI;cup.position.y=1.3;award.add(cup);label('BEST NEIGHBOR',0,2.2,0,3,'#ffe6a5','#374a3e',award);}

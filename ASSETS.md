@@ -17,3 +17,20 @@ All art was supplied by the project owner. Source FBX files were not modified. N
 Photo reskins use front projection onto existing rigs. They are approximate and do not reconstruct photo-matching geometry. Environment references may be served from original Downloads images through ignored local-assets.json on this machine.
 
 **v0.3:** Web-optimized copies of the thirteen character GLBs (13 MB total) and the converted Ferris wheel prop are now committed under `models/`. The original full-size GLBs are still in the v0.2-art release. Only the portrait pack and environment references remain external. The `.max` rig pack (people_freePack) is in 3ds Max format, which can't be opened outside 3ds Max. It needs exporting to FBX before it can join the roster.
+
+## Poly Haven textures and skies (CC0)
+All files in `assets/polyhaven/` come from [Poly Haven](https://polyhaven.com) and are CC0 (public domain, no attribution required; credited here anyway). They were downloaded through api.polyhaven.com and resized for the web: colour and normal maps at 1024 px, roughness/AO maps at 512 px, HDRIs shrunk to 512×256 for lighting, and outdoor skies tone-mapped to 2048×1024 JPGs.
+
+| Game surface / mood | Poly Haven asset |
+|---|---|
+| Asphalt | asphalt_02 |
+| Gravel / dirt lot | gravelly_sand |
+| Concrete | concrete_floor_worn_001 |
+| Wood floor | wood_floor_worn |
+| Tile floor | floor_tiles_06 |
+| Brick walls | red_brick_03 |
+| Grass | sparse_grass |
+| Day sky and lighting (Trailer Park, Speedway, Superstore, Flea Market) | kloofendal_48d_partly_cloudy_puresky |
+| Sunset sky and lighting (Motel Pool) | belfast_sunset_puresky |
+| Night sky and lighting (Gas Station) | rogland_clear_night |
+| Indoor lighting (Grocery, Diner, Dive Bar, Bingo Hall) | cayley_interior |
